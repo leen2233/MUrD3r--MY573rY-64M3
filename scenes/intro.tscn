@@ -12,6 +12,14 @@
 [ext_resource type="Texture2D" uid="uid://d00jftnv3j64n" path="res://assets/images/pressed.png" id="10_37iue"]
 [ext_resource type="Texture2D" uid="uid://skve8j1qfc0k" path="res://assets/images/hover.png" id="10_272cy"]
 [ext_resource type="Theme" uid="uid://bgauhvmqif82y" path="res://themes/subtitle_text.tres" id="12_n6p8m"]
+[ext_resource type="Texture2D" uid="uid://cr6uhbgw01obg" path="res://assets/images/button_texture.jpg" id="13_m3r7s"]
+[ext_resource type="FontFile" uid="uid://bghbn7lxk53pq" path="res://assets/fonts/rajdhani/Rajdhani-Medium.ttf" id="14_xwriy"]
+[ext_resource type="VideoStream" uid="uid://deo5ql00jff0k" path="res://assets/videos/output.ogv" id="15_u5myo"]
+
+[sub_resource type="Theme" id="Theme_u5myo"]
+default_font = ExtResource("14_xwriy")
+default_font_size = 22
+Label/colors/font_color = Color(0.4862745, 0.6862745, 0.8156863, 1)
 
 [node name="Intro" type="Control" unique_id=126197322]
 layout_mode = 3
@@ -250,4 +258,39 @@ texture_hover = ExtResource("10_272cy")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1291198586]
+z_index = 5
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 643.0
+stream = ExtResource("15_u5myo")
+expand = true
+
+[node name="GoToBar" type="TextureButton" parent="." unique_id=598892536]
+visible = false
+z_index = 4
+layout_mode = 0
+offset_left = 770.0
+offset_top = 473.0
+offset_right = 1145.0
+offset_bottom = 540.0
+texture_normal = ExtResource("13_m3r7s")
+
+[node name="Label" type="Label" parent="GoToBar" unique_id=1550616809]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 52.0
+size_flags_horizontal = 3
+theme = SubResource("Theme_u5myo")
+theme_override_font_sizes/font_size = 32
+text = "Go to the Bar"
+vertical_alignment = 2
+autowrap_trim_flags = 128
+paragraph_separator = "  "
+max_lines_visible = 1
+
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
+[connection signal="button_up" from="GoToBar" to="." method="_on_go_to_bar_button_up"]
